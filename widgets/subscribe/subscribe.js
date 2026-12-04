@@ -1,5 +1,5 @@
 /* ArtFolk: форма подписки в подвале + окно при уходе с сайта (v1, черновик, НЕ опубликовано).
-   Вставка: Хорошоп → Налаштування → Загальні → Скрипти → «Скрипти перед тегом </body>»:
+   Вставка: Хорошоп → Налаштування → Загальні → Скрипти → «Скрипти перед тегом </body>» (стоит с 04.12):
    <script src="..../subscribe.js" defer></script>  (или содержимое файла внутри <script>)
    Куда идут адреса: CFG.formAction (Google Form «ArtFolk — підписка» → Google Таблица «ArtFolk — підписники», аккаунт artfolkcomua@gmail.com). */
 (function () {
@@ -7,8 +7,8 @@
   var CFG = {
     formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSfvm5CmVyQEJreq5iAAyW1ZA2L9lhTxH80gdX3Qlvj2ewdBsQ/formResponse', // Google Form «ArtFolk — підписка» → таблица «ArtFolk — підписники»
     fEmail: 'entry.1952253682', fLang: 'entry.1722614272', fSource: 'entry.1804480731', fPage: 'entry.2106330726',
-    img: { footerA: 'https://raw.githubusercontent.com/Yanushkov/artfolk-media/main/widgets/subscribe/card-malvy-360.jpg',
-           footerB: 'https://raw.githubusercontent.com/Yanushkov/artfolk-media/main/widgets/subscribe/card-makitry-360.jpg' },
+    img: { footerA: 'https://cdn.jsdelivr.net/gh/Yanushkov/artfolk-media@da4af433f66be21ca6cb77312f2d6559e156b971/widgets/subscribe/card-malvy-360.jpg',
+           footerB: 'https://cdn.jsdelivr.net/gh/Yanushkov/artfolk-media@da4af433f66be21ca6cb77312f2d6559e156b971/widgets/subscribe/card-makitry-360.jpg' },
     code: 'ARTFOLK5', popupDelayMs: 15000, catalogUrl: '/catalog/'
   };
   var path = location.pathname;
