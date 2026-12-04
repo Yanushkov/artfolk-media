@@ -82,7 +82,7 @@
   function send(email, source) {
     LS.set('af_sub_done', '1');
     if (!CFG.formAction) { console.log('[ArtFolk subscribe] preview, not sent:', email, lang, source); return; }
-    var fd = new FormData();
+    var fd = new URLSearchParams();
     fd.append(CFG.fEmail, email.toLowerCase());
     if (CFG.fLang) fd.append(CFG.fLang, lang);
     if (CFG.fSource) fd.append(CFG.fSource, source);
