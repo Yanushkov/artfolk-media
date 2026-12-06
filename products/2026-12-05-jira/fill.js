@@ -39,13 +39,13 @@ window.__fill = async function(K, doSave){
   // images
   const blob = await (await fetch(d.img,{cache:'no-store'})).blob();
   const file = () => new File([blob], `ARTFOLK-${K}-${d.slug}.jpg`, {type:'image/jpeg'});
-  const btns=[...document.querySelectorAll('a.button.addparam')].filter(b=>/Додати зображення/.test(b.textContent));
+  const btns=[...document.querySelectorAll('a.button.addparam')].filter(b=>{if(!/Додати зображення/.test(b.textContent))return false;let p=b;for(let j=0;j<6&&p;j++)p=p.parentElement;const nm=p&&p.querySelector('[name]')?.name||'';return /^modifications\[/.test(nm)});
   let added=0;
   for(const b of btns){
     const before=new Set(document.querySelectorAll('input[type=file]'));
     b.click(); await new Promise(r=>setTimeout(r,400));
     const nw=[...document.querySelectorAll('input[type=file]')].filter(x=>!before.has(x));
-    for(const inp of nw){const dt=new DataTransfer(); dt.items.add(file()); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); added++}
+    for(const inp of nw){if(!/^modifications\[/.test(inp.name))continue;const dt=new DataTransfer(); dt.items.add(file()); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true})); added++; const t=inp.parentElement&&[...inp.closest('div,li,tr').parentElement.querySelectorAll('input[type=hidden]')].filter(h=>h.name===inp.name.replace('[img]','[title]')).pop(); if(t){t.value=d.alt_uk; rep.push('alt set')}}
   }
   rep.push('img btns '+btns.length+' added '+added+' blob '+blob.size);
   for(const i of Object.values(ck)) i.updateElement();
