@@ -12,7 +12,7 @@ window.__fill = async function(K, doSave){
     if(!SZ[sz]){rep.push('BAD SIZE '+a.value);continue}
     const [sl,lab,labEn]=SZ[sz]; mods.push(i);
     S(`modifications[${i}][article]`,`ARTFOLK-${K}-${sz}`);
-    S(`modifications[${i}][alias][slug]`,d.slug+sl);
+    { const inp=q(`modifications[${i}][alias][slug]`); const box=inp.closest('div[id]'); box.querySelector('.j-btn-edit').click(); await new Promise(r=>setTimeout(r,200)); inp.value=d.slug+sl; inp.dispatchEvent(new Event('input',{bubbles:true})); box.querySelector('.j-btn-ready').click(); await new Promise(r=>setTimeout(r,300)); inp.value=d.slug+sl; }
     S(`modifications[${i}][i18n][3][mod_title]`,d.title_uk+' '+lab);
     S(`modifications[${i}][i18n][1][mod_title]`,d.title_ru+' '+lab);
     if(q(`modifications[${i}][i18n][4][mod_title]`)) S(`modifications[${i}][i18n][4][mod_title]`,d.title_en+' '+labEn);
