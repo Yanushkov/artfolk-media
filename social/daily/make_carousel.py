@@ -49,11 +49,6 @@ def interior(art):
         d.line([xx, sy0 + 26, xx, sy1 - 10], fill=(150, 110, 74), width=3)
     for lx in (sx0 + 40, sx1 - 52):
         d.rectangle([lx, sy1, lx + 12, floor - 14], fill=(70, 52, 38))
-    # vase with dry stems
-    vx = 760
-    d.ellipse([vx, sy0 - 150, vx + 90, sy0 + 4], fill=(222, 214, 200))
-    for a in (-40, -10, 20, 45):
-        d.line([vx + 45, sy0 - 120, vx + 45 + a, sy0 - 330], fill=(120, 96, 64), width=3)
     # books
     d.rectangle([250, sy0 - 40, 420, sy0], fill=(92, 104, 92)); d.rectangle([265, sy0 - 70, 400, sy0 - 40], fill=(198, 160, 110))
     # painting
@@ -61,6 +56,11 @@ def interior(art):
     ax, ay = (W - a.width) // 2, sy0 - 90 - a.height
     shadow(im, (ax, ay, ax + a.width, ay + a.height), 20, 140, (14, 18))
     im.paste(a, (ax, ay))
+    # vase with dry stems
+    vx = min(sx1 - 110, max(760, ax + a.width + 30))
+    d.ellipse([vx, sy0 - 150, vx + 90, sy0 + 4], fill=(222, 214, 200))
+    for a in (-40, -10, 20, 45):
+        d.line([vx + 45, sy0 - 120, vx + 45 + a, sy0 - 330], fill=(120, 96, 64), width=3)
     return im
 
 def boards():
