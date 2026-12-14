@@ -57,10 +57,12 @@ def interior(art):
     shadow(im, (ax, ay, ax + a.width, ay + a.height), 20, 140, (14, 18))
     im.paste(a, (ax, ay))
     # vase with dry stems
-    vx = min(sx1 - 110, max(760, ax + a.width + 30))
-    d.ellipse([vx, sy0 - 150, vx + 90, sy0 + 4], fill=(222, 214, 200))
-    for a in (-40, -10, 20, 45):
-        d.line([vx + 45, sy0 - 120, vx + 45 + a, sy0 - 330], fill=(120, 96, 64), width=3)
+    # only where it clears the painting; wide works get no vase
+    vx = max(760, ax + a.width + 50)
+    if vx + 90 <= sx1 - 10:
+        d.ellipse([vx, sy0 - 150, vx + 90, sy0 + 4], fill=(222, 214, 200))
+        for a in (-40, -10, 20, 45):
+            d.line([vx + 45, sy0 - 120, vx + 45 + a, sy0 - 330], fill=(120, 96, 64), width=3)
     return im
 
 def boards():
