@@ -87,6 +87,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('photo'); p.add_argument('corner'); p.add_argument('out')
     for k in ('crop', 'title', 'artist', 'price', 'sizes', 'zoom'): p.add_argument('--' + k, required=True)
+    p.add_argument('--ztitle', default='Акварель зблизька')
+    p.add_argument('--zsub', default='прозорі переходи кольору в кожній деталі')
     o = p.parse_args()
     art = Image.open(o.photo).convert('RGB').crop(tuple(int(v) for v in o.crop.split(',')))
     # 1 interior
@@ -98,8 +100,8 @@ def main():
     z = art.crop((zx, zy, zx + zw, zy + int(zw * H / W))).resize((W, H), Image.LANCZOS)
     band = Image.new('L', (W, H), 0); ImageDraw.Draw(band).rectangle([0, H - 230, W, H], fill=190)
     z.paste((20, 18, 16), (0, 0), band.filter(ImageFilter.GaussianBlur(30)))
-    label(z, 'Акварель зблизька', H - 140, 44, CREAM, 'ms', 'SemiBold')
-    label(z, 'прозорі переходи кольору в кожній деталі', H - 84, 34, (220, 210, 192), 'ms', 'Regular')
+    label(z, o.ztitle, H - 140, 44, CREAM, 'ms', 'SemiBold')
+    label(z, o.zsub, H - 84, 34, (220, 210, 192), 'ms', 'Regular')
     z.save(o.out + '-2.jpg', quality=92)
     # 3 whole work
     s3 = boards(); a = fit(art, 900, 900); ax, ay = (W - a.width) // 2, (H - a.height) // 2 - 60
